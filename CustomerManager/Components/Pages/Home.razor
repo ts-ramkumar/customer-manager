@@ -5,5 +5,19 @@
 <h1>Customer Manager</h1>
 
 <p>A simple customer manager (mini CRM) built with C# and Blazor.</p>
-
 <p>I'm building it one small step a day while learning .NET.</p>
+
+<h2>Customer of the day</h2>
+<p>ID: @customerId</p>
+<p>Name: @customerName</p>
+<p>Balance: @balance.ToString("C")</p>
+<p>Active: @isActive</p>
+<p>Customer since: @joinDate.ToShortDateString()</p>
+
+@code {
+    int customerId = 1001;
+    string customerName = "Asha Patel";
+    decimal balance = 1250.75m;
+    bool isActive = true;
+    DateOnly joinDate = new DateOnly(2024, 3, 15);
+}
