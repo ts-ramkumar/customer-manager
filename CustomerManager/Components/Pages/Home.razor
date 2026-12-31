@@ -8,16 +8,21 @@
 <p>I'm building it one small step a day while learning .NET.</p>
 
 <h2>Customer of the day</h2>
-<p>ID: @customerId</p>
-<p>Name: @customerName</p>
-<p>Balance: @balance.ToString("C")</p>
-<p>Active: @isActive</p>
-<p>Customer since: @joinDate.ToShortDateString()</p>
+<p>ID: @customer.Id</p>
+<p>Name: @customer.Name</p>
+<p>Email: @customer.Email</p>
+<p>Balance: @customer.Balance.ToString("C")</p>
+<p>Active: @customer.IsActive</p>
+<p>Customer since: @customer.JoinDate.ToShortDateString()</p>
 
 @code {
-    int customerId = 1001;
-    string customerName = "Asha Patel";
-    decimal balance = 1250.75m;
-    bool isActive = true;
-    DateOnly joinDate = new DateOnly(2024, 3, 15);
+    Customer customer = new Customer
+    {
+        Id = 1001,
+        Name = "Asha Patel",
+        Email = "asha.patel@example.com",
+        Balance = 1250.75m,
+        IsActive = true,
+        JoinDate = new DateOnly(2024, 3, 15)
+    };
 }
