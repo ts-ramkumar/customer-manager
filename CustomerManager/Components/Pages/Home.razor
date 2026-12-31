@@ -7,22 +7,58 @@
 <p>A simple customer manager (mini CRM) built with C# and Blazor.</p>
 <p>I'm building it one small step a day while learning .NET.</p>
 
-<h2>Customer of the day</h2>
-<p>ID: @customer.Id</p>
-<p>Name: @customer.Name</p>
-<p>Email: @customer.Email</p>
-<p>Balance: @customer.Balance.ToString("C")</p>
-<p>Active: @customer.IsActive</p>
-<p>Customer since: @customer.JoinDate.ToShortDateString()</p>
+<h2>All customers (@customers.Count)</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Balance</th>
+            <th>Active</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in customers)
+        {
+            <tr>
+                <td>@c.Id</td>
+                <td>@c.Name</td>
+                <td>@c.Email</td>
+                <td>@c.Balance.ToString("C")</td>
+                <td>@c.IsActive</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@{
+    decimal total = 0;
+    foreach (var c in customers)
+    {
+        total += c.Balance;
+    }
+}
+<p><strong>Total balance: @total.ToString("C")</strong></p>
 
 @code {
-    Customer customer = new Customer
+    List<Customer> customers = new List<Customer>
     {
-        Id = 1001,
-        Name = "Asha Patel",
-        Email = "asha.patel@example.com",
-        Balance = 1250.75m,
-        IsActive = true,
-        JoinDate = new DateOnly(2024, 3, 15)
+        new Customer { Id = 1001, Name = "Asha Patel",
+            Email = "asha.patel@example.com",
+            Balance = 1250.75m, IsActive = true },
+        new Customer { Id = 1002, Name = "Ben Carter",
+            Email = "ben.carter@example.com",
+            Balance = 0m, IsActive = false },
+        new Customer { Id = 1003, Name = "Chen Li",
+            Email = "chen.li@example.com",
+            Balance = 89.50m, IsActive = true },
+        new Customer { Id = 1004, Name = "Maria Santos",
+            Email = "maria.santos@example.com",
+            Balance = 4300.00m, IsActive = true },
+        new Customer { Id = 1005, Name = "Omar Haddad",
+            Email = "omar.haddad@example.com",
+            Balance = 15.00m, IsActive = false }
     };
 }
